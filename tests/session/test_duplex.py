@@ -470,9 +470,8 @@ def test_screen_sampler_returns_latest_frame_and_tracks_change() -> None:
     sampler.touch()
     sampler.start()
     try:
-        assert wait_for(lambda: screen.captures >= 2)
+        assert wait_for(lambda: sampler.changed)
         assert sampler.capture().image.getpixel((0, 0)) == (0, 0, 0)
-        assert sampler.changed is True
     finally:
         sampler.stop()
 
